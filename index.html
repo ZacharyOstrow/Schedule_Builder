@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Sheet Keeper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>Time Sheet Keeper</h1>
+        <p>Track daily time and export weekly text for Outlook.</p>
+      </header>
+
+      <section class="card form-card">
+        <h2>Add Time Entry</h2>
+        <form id="entry-form" class="entry-form">
+          <label>
+            Date
+            <input type="date" id="entry-date" required />
+          </label>
+          <label>
+            Start Time
+            <input type="time" id="start-time" required />
+          </label>
+          <label>
+            End Time
+            <input type="time" id="end-time" required />
+          </label>
+          <button type="submit">Add Entry</button>
+        </form>
+        <p id="form-error" class="error" aria-live="polite"></p>
+      </section>
+
+      <section class="card controls-card">
+        <h2>Work Week Summary (Mon-Fri)</h2>
+        <label class="week-picker">
+          Select Any Date in Work Week
+          <input type="date" id="week-date" />
+        </label>
+        <div class="totals">
+          <div>
+            <span>Total Week Hours</span>
+            <strong id="week-hours">0.00</strong>
+          </div>
+          <button id="copy-week" type="button">Copy Weekly Text</button>
+        </div>
+      </section>
+
+      <section class="card table-card">
+        <h2>Entries In Selected Work Week (Mon-Fri)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Hours</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="entries-body"></tbody>
+        </table>
+      </section>
+
+      <section class="card export-card">
+        <h2>Weekly Export Text</h2>
+        <textarea id="export-text" rows="12" readonly></textarea>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
